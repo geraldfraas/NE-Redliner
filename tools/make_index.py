@@ -82,6 +82,8 @@ def build():
     page = (
         '<!doctype html>\n<html lang="en"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'
+        '<meta name="description" content="Open a bill or amendment PDF, edit it with underline and strike-through, '
+        'and save a redlined PDF. It runs entirely in your browser; your PDFs are never uploaded.">'
         + title + "<style>" + RESET + "</style></head><body>\n" + body.rstrip() + "\n</body></html>\n"
     )
     return ascii_safe(page)
