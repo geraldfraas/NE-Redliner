@@ -911,7 +911,7 @@ window.addEventListener('resize',()=>{clearTimeout(tm);tm=setTimeout(renderPrevi
 document.body.classList.add('nodoc'); renderSetup(); renderPreview();
 $('cChg').addEventListener('change',e=>{chgOn=e.target.checked;renderPreview();});
 const APP_VERSION='dev';   /* tools/make_index.py replaces this with the commit and date in the hosted copy; 'dev' shows no version */
-$('foot').textContent='NERedliner by Gerald Fraas'+(APP_VERSION!=='dev'?' · version '+APP_VERSION:'')+' · Your PDFs and edits stay in this browser; nothing is uploaded.';
+$('foot').textContent='NERedliner, part of Cameron\'s Toolkit'+(APP_VERSION!=='dev'?' · version '+APP_VERSION:'')+' · Your PDFs and edits stay in this browser; nothing is uploaded.';
 window.__bill={layout,buildPDF,adopt,openPDF,newDoc,changeList,get model(){return model;},set model(m){model=m;},get original(){return original;}};
 </script>
 <script>
