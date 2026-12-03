@@ -1,9 +1,9 @@
 # NERedliner: notes for Claude
 
-Owner: Gerald Fraas, Nebraska State Legislature. Browser tool to open a bill or amendment PDF from the drafting system, edit it, and save a redlined PDF.
+Browser tool to open a bill or amendment PDF from the drafting system, edit it, and save a redlined PDF.
 
 ## What it does (all working and tested)
-- Opens PDFs from the drafting system (Antenna House, Liberation Mono) with its own reader (`src/reader.js`, `src/extract.js`). No PDF library; the sandbox could not reach CDNs or npm.
+- Opens PDFs from the drafting system (Liberation Mono) with its own reader (`src/reader.js`, `src/extract.js`). No PDF library; the sandbox could not reach CDNs or npm.
 - Detects bill vs. amendment. Amendments: 27 numbered lines on page 1, then 31 per page. Bills: page 1 is content-driven (see "Page 1 of a bill" below), then 31 per page. Last page takes the remainder.
 - Line numbers, page breaks and `-n-` page numbers are rebuilt on every edit.
 - Underline = new text, strike-through = deleted text, red = changed text, bold, paragraph styles (indented, flush, hanging).
@@ -25,15 +25,15 @@ Owner: Gerald Fraas, Nebraska State Legislature. Browser tool to open a bill or 
 - Now `layout()` fills page 1 up to what physically fits (last line starts at 738.1pt: 23 lines for a bill, 27 for an amendment, `pageOneCap`) and ends the page right after the enacting clause when `layout.enactBreak` is on (bills only). If the summary is long enough that the clause lands on page 2, as in LB650 (clause at page 2, line 7), there is no break and Section 1 follows on the same page.
 - `pageLine()` (change page notations) reads the real pagination of the original, so a short page 1 is respected.
 - Setup panel, for bills: "Most numbered lines on page 1" and a checkbox to turn the enacting-clause break off.
-- Evidence is thin: the break is what Gerald described plus the old 6-line bill template. LB650 never exercises it (its summary runs onto page 2), so it has not been checked against a real short-summary bill.
+- Evidence is thin: the break is what the owner described plus the old 6-line bill template. LB650 never exercises it (its summary runs onto page 2), so it has not been checked against a real short-summary bill.
 
 ## Hosting (branch `hosting-build`)
-- Gerald's plan (11/1/2026): a public web page on a server he contracts, used by people inside and outside the office. He uploads the file himself; this sandbox cannot reach his server. He decided against adding "not an official Legislature product" wording, so do not add a disclaimer.
-- Upload `index.html`, not `app.html`. `app.html` is written for the claude.ai viewer, which wraps every page in a doctype, UTF-8 and viewport shell. Served raw it runs in quirks mode and, when the server announces a non-UTF-8 encoding, garbles the curly quotes and the middle dot, which breaks reading the "Redlined by <name> · <date>" footer from an opened PDF (author came back as "Gerald C. Fraas · 10/30/2026").
+- Owner's plan (11/1/2026): a public web page on a server they contract, used by people inside and outside the office. They upload the file themselves; this sandbox cannot reach their server. They decided against adding "not an official product" wording, so do not add a disclaimer.
+- Upload `index.html`, not `app.html`. `app.html` is written for the claude.ai viewer, which wraps every page in a doctype, UTF-8 and viewport shell. Served raw it runs in quirks mode and, when the server announces a non-UTF-8 encoding, garbles the curly quotes and the middle dot, which breaks reading the "Redlined by <name> · <date>" footer from an opened PDF (author came back as "Jane Doe · 10/30/2026").
 - `python3 tools/make_index.py` builds `index.html` from `app.html`: adds the shell and the same CSS reset the viewer uses, escapes every non-ASCII character so the file reads correctly whatever encoding the server announces, stamps the version (last commit that touched `app.html`, plus the date) and drops the claude.ai-only meta tag. `--check` exits 1 if `index.html` is stale. Run it after every change to `app.html` and commit both files.
 - The page footer reads "NERedliner · version <commit · date> · Your PDFs and edits stay in this browser; nothing is uploaded." In `app.html` and the artifact it shows no version (`APP_VERSION='dev'`).
 - Verified over HTTP in Chrome with the server announcing ISO-8859-1, UTF-8 or nothing: standards mode, correct text, footer parsed, Save PDF downloads the 88-page file with the change page, and the only request the page makes is for itself.
-- Not tested: Safari, Firefox, Edge. The strike-through and underline buttons use `document.execCommand`, the likeliest place for differences. Branch `compat-lookbehind` (not merged, waiting on Gerald) replaces the one regex lookbehind in `wordsOf`, which Safari before 16.4 cannot parse; it gave identical results on 300,000 random tokens.
+- Not tested: Safari, Firefox, Edge. The strike-through and underline buttons use `document.execCommand`, the likeliest place for differences. Branch `compat-lookbehind` (not merged, waiting on the owner) replaces the one regex lookbehind in `wordsOf`, which Safari before 16.4 cannot parse; it gave identical results on 300,000 random tokens.
 - Suggested server settings for him: HTTPS, `text/html`, and a short cache or revalidation so an updated file reaches people.
 
 ## Source, build and test
@@ -51,7 +51,7 @@ Owner: Gerald Fraas, Nebraska State Legislature. Browser tool to open a bill or 
 
 ## Publishing
 - Published as a claude.ai artifact (the Artifact tool). The page uses the `downloads` capability to save files.
-- Push changes to GitHub yourself when asked (geraldfraas/NE-Redliner, private). Commits end with the Co-Authored-By and Claude-Session lines the session gives you.
+- Push changes to GitHub yourself when asked (geraldfraas/NE-Redliner, public). Commits end with the Co-Authored-By and Claude-Session lines the session gives you.
 
 ## Known gaps / next ideas
 - Only tested on a bill (LB650) and an amendment. Resolutions and other types may read wrong; ask for more samples.
@@ -65,4 +65,4 @@ Owner: Gerald Fraas, Nebraska State Legislature. Browser tool to open a bill or 
 - DNS is at Cloudflare, every record "DNS only" (grey cloud), because the proxy breaks GitHub's HTTPS certificate. Keep the TXT records for GitHub Pages and Search Console.
 - Added 12/2 so the page reads as legitimate to scanners: a descriptive title and meta description (both in `tools/make_index.py` and `app.html`) and a "NERedliner, part of Cameron's Toolkit" footer. Keep them. The owner wants his own name kept off the pages (12/2), so do not add it back. Still no "not official" disclaimer.
 - Keep `google37260fda5930d257.html` in the repo root (it verifies the old github.io Search Console property).
-- The repo is public (checked 11/30), although the Publishing section above says private.
+- The repo is public (checked 11/30).

@@ -1,8 +1,8 @@
 # NERedliner
 
-Single-file browser tool for redlining Nebraska Legislature bills and amendments.
+Single-file browser tool for redlining legislative bills and amendments.
 
-- Opens PDFs produced by the legislature's drafting system (Antenna House output) and rebuilds the text.
+- Opens PDFs produced by the drafting system and rebuilds the text.
 - Keeps line numbers (27 on page 1 of an amendment, 6 on a bill cover, 31 per page after) and page numbers correct as you edit.
 - Underline (new text), strike-through (deleted text) and red (changes), plus bold and paragraph styles.
 - Detects bill vs. amendment; "Redlined by" and version note print at the bottom of every page with a red NERedliner mark.
