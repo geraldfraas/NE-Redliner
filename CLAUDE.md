@@ -58,3 +58,11 @@ Owner: Gerald Fraas, Nebraska State Legislature. Browser tool to open a bill or 
 - Check the page 1 rule against a real bill whose summary ends on page 1 (ask for one). Bill drafts saved before this change have a fixed `firstN` and no `enactBreak`, so they keep the old behavior.
 - Justified spacing matches the original exactly on LB650. It may still differ on documents not yet tested.
 - The README still lists `src/`, `tools/` and `tests/`. It should be corrected or the folders re-created.
+
+## Hosting on GitHub Pages (12/2/2026)
+- Live at https://redline.cameronstoolkit.com/ (GitHub Pages, branch `main`, domain set by the `CNAME` file in the repo root). Share only this address. The old geraldfraas.github.io/NE-Redliner/ redirects here. Still upload `index.html`, never `app.html`.
+- Why it moved: Chrome flagged the shared host geraldfraas.github.io as a deceptive site (11/30). Search Console showed no sample pages, and no issue on cameronstoolkit.com. A review of the old host was requested 12/2 and was pending then; do not resubmit while pending. If the new domain is ever flagged, suspect this page first: it embeds about 79 KB of base64 font data and starts a file download from script (Save PDF). Both are legitimate, so do not remove them without the owner asking.
+- DNS is at Cloudflare, every record "DNS only" (grey cloud), because the proxy breaks GitHub's HTTPS certificate. Keep the TXT records for GitHub Pages and Search Console.
+- Added 12/2 so the page reads as legitimate to scanners: a descriptive title and meta description (both in `tools/make_index.py` and `app.html`) and a "NERedliner by Gerald Fraas" footer. Keep them. Still no "not official" disclaimer.
+- Keep `google37260fda5930d257.html` in the repo root (it verifies the old github.io Search Console property).
+- The repo is public (checked 11/30), although the Publishing section above says private.
