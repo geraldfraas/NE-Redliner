@@ -910,8 +910,8 @@ $('fileIn').onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new Fil
 window.addEventListener('resize',()=>{clearTimeout(tm);tm=setTimeout(renderPreview,150);});
 document.body.classList.add('nodoc'); renderSetup(); renderPreview();
 $('cChg').addEventListener('change',e=>{chgOn=e.target.checked;renderPreview();});
-const APP_VERSION='74c15fe \u00b7 2026-11-30';   /* tools/make_index.py replaces this with the commit and date in the hosted copy; 'dev' shows no version */
-$('foot').textContent='NERedliner by Gerald Fraas'+(APP_VERSION!=='dev'?' \u00b7 version '+APP_VERSION:'')+' \u00b7 Your PDFs and edits stay in this browser; nothing is uploaded.';
+const APP_VERSION='87c428e \u00b7 2026-12-02';   /* tools/make_index.py replaces this with the commit and date in the hosted copy; 'dev' shows no version */
+$('foot').textContent='NERedliner, part of Cameron\'s Toolkit'+(APP_VERSION!=='dev'?' \u00b7 version '+APP_VERSION:'')+' \u00b7 Your PDFs and edits stay in this browser; nothing is uploaded.';
 window.__bill={layout,buildPDF,adopt,openPDF,newDoc,changeList,get model(){return model;},set model(m){model=m;},get original(){return original;}};
 </script>
 <script>
