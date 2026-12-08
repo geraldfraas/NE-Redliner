@@ -17,7 +17,7 @@ Usage (from anywhere):
     python3 tools/make_index.py --check    exit 1 if index.html is out of date
 
 Upload index.html to the server. It is one self-contained file: no other files,
-no server-side software, no network requests.
+no server-side software. Its only outside request is Google Tag Manager.
 """
 import pathlib, re, subprocess, sys
 
@@ -25,6 +25,20 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC, OUT = ROOT / "app.html", ROOT / "index.html"
 
 # The same reset the claude.ai viewer applies, so the page looks the same in both places.
+GTM_HEAD = """<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-58H94WWH');</script>
+<!-- End Google Tag Manager -->
+"""
+GTM_BODY = """<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-58H94WWH"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+"""
+
 RESET = (
     ":root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);"
     "padding-bottom:env(safe-area-inset-bottom,0px)}"
@@ -80,11 +94,11 @@ def build():
         sys.exit("expected exactly one  const APP_VERSION='dev';  in app.html")
     body = body.replace("const APP_VERSION='dev';", "const APP_VERSION=%r;" % version().replace("'", ""), 1)
     page = (
-        '<!doctype html>\n<html lang="en"><head><meta charset="utf-8">'
+        '<!doctype html>\n<html lang="en"><head><meta charset="utf-8">\n' + GTM_HEAD +
         '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'
         '<meta name="description" content="Open a bill or amendment PDF, edit it with underline and strike-through, '
         'and save a redlined PDF. It runs entirely in your browser; your PDFs are never uploaded.">'
-        + title + "<style>" + RESET + "</style></head><body>\n" + body.rstrip() + "\n</body></html>\n"
+        + title + "<style>" + RESET + "</style></head><body>\n" + GTM_BODY + body.rstrip() + "\n</body></html>\n"
     )
     return ascii_safe(page)
 
