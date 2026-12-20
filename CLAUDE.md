@@ -69,3 +69,6 @@ Browser tool to open a bill or amendment PDF from the drafting system, edit it, 
 
 ## Analytics (12/8/2026)
 The owner asked for Google Tag Manager (GTM-58H94WWH) on every live page. The build script adds it to `index.html` only, not `app.html`.
+
+## Contact and Ko-fi (12/20/2026)
+At the owner's request `tools/make_index.py` also adds (to `index.html` only, right after the page footer, `FOOT_ACTIONS`) a "Contact" link (mailto:developer@cameronstoolkit.com, subject "NERedliner"; Cloudflare Email Routing forwards it to the owner) and the Ko-fi donation widget (script from storage.ko-fi.com, page id K7R42CSOQA, button text "Appropriate Some Funds"). Hidden when printing. The Ko-fi script is a second outside script after GTM, so the "only request is for itself" note under Hosting no longer holds for the hosted page. `app.html` is unchanged.

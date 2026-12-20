@@ -131,6 +131,12 @@ details.setup summary{padding:8px 12px;cursor:pointer;font-size:13px;color:var(-
     </section>
   </div>
   <footer class="foot" id="foot"></footer>
+<!-- Contact and Ko-fi -->
+<style>.toolkit-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:4px 2px 12px}.toolkit-actions a.contact{display:inline-block;background:var(--panel,#fff);color:var(--fg,#1a2230);border:1px solid var(--line,#d5d9e0);border-radius:8px;padding:7px 14px;font-size:14px;line-height:20px;text-decoration:none}.toolkit-actions a.contact:hover{border-color:var(--accent,#1f4e8c)}@media print{.toolkit-actions{display:none}}</style>
+<div class="toolkit-actions">
+<a class="contact" href="mailto:developer@cameronstoolkit.com?subject=NERedliner">Contact</a>
+<script type='text/javascript' src='https://storage.ko-fi.com/cdn/widget/Widget_2.js'></script><script type='text/javascript'>kofiwidget2.init('Appropriate Some Funds', '#72a4f2', 'K7R42CSOQA');kofiwidget2.draw();</script>
+</div>
 </div>
 
 <script>
@@ -922,7 +928,7 @@ $('fileIn').onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new Fil
 window.addEventListener('resize',()=>{clearTimeout(tm);tm=setTimeout(renderPreview,150);});
 document.body.classList.add('nodoc'); renderSetup(); renderPreview();
 $('cChg').addEventListener('change',e=>{chgOn=e.target.checked;renderPreview();});
-const APP_VERSION='87c428e \u00b7 2026-12-02';   /* tools/make_index.py replaces this with the commit and date in the hosted copy; 'dev' shows no version */
+const APP_VERSION='199bfa5 \u00b7 2026-12-08';   /* tools/make_index.py replaces this with the commit and date in the hosted copy; 'dev' shows no version */
 $('foot').textContent='NERedliner, part of Cameron\'s Toolkit'+(APP_VERSION!=='dev'?' \u00b7 version '+APP_VERSION:'')+' \u00b7 Your PDFs and edits stay in this browser; nothing is uploaded.';
 window.__bill={layout,buildPDF,adopt,openPDF,newDoc,changeList,get model(){return model;},set model(m){model=m;},get original(){return original;}};
 </script>
