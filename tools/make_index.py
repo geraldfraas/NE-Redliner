@@ -17,7 +17,7 @@ Usage (from anywhere):
     python3 tools/make_index.py --check    exit 1 if index.html is out of date
 
 Upload index.html to the server. It is one self-contained file: no other files,
-no server-side software. Its only outside requests are Google Tag Manager and the Ko-fi button.
+no server-side software. Its only outside request is Google Tag Manager (the Ko-fi button is a plain link).
 """
 import pathlib, re, subprocess, sys
 
@@ -41,10 +41,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 # Contact link and Ko-fi button, added to index.html only (like GTM), right after the page footer.
 FOOT_ACTIONS = """<!-- Contact and Ko-fi -->
-<style>.toolkit-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:4px 2px 12px}.toolkit-actions a.contact{display:inline-block;background:var(--panel,#fff);color:var(--fg,#1a2230);border:1px solid var(--line,#d5d9e0);border-radius:8px;padding:7px 14px;font-size:14px;line-height:20px;text-decoration:none}.toolkit-actions a.contact:hover{border-color:var(--accent,#1f4e8c)}@media print{.toolkit-actions{display:none}}</style>
+<style>.toolkit-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;padding:4px 2px 12px}.toolkit-actions a.contact{display:inline-block;background:var(--panel,#fff);color:var(--fg,#1a2230);border:1px solid var(--line,#d5d9e0);border-radius:8px;padding:7px 14px;font-size:14px;line-height:20px;text-decoration:none}.toolkit-actions a.contact:hover{border-color:var(--accent,#1f4e8c)}@media print{.toolkit-actions{display:none}}</style>
 <div class="toolkit-actions">
 <a class="contact" href="mailto:developer@cameronstoolkit.com?subject=NERedliner">Contact</a>
-<script type='text/javascript' src='https://storage.ko-fi.com/cdn/widget/Widget_2.js'></script><script type='text/javascript'>kofiwidget2.init('Appropriate Some Funds', '#72a4f2', 'K7R42CSOQA');kofiwidget2.draw();</script>
+<a class="contact" href="https://ko-fi.com/K7R42CSOQA" target="_blank" rel="noopener noreferrer">Appropriate Some Funds</a>
 </div>
 """
 
