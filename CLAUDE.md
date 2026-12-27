@@ -72,3 +72,6 @@ The owner asked for Google Tag Manager (GTM-58H94WWH) on every live page. The bu
 
 ## Contact and Ko-fi (12/20/2026)
 At the owner's request `tools/make_index.py` also adds (to `index.html` only, right after the page footer, `FOOT_ACTIONS`) a "Contact" link (mailto:developer@cameronstoolkit.com, subject "NERedliner"; Cloudflare Email Routing forwards it to the owner) and an "Appropriate Some Funds" button, centered. Hidden when printing. The Ko-fi button is a PLAIN LINK to https://ko-fi.com/K7R42CSOQA. Do NOT use Ko-fi's widget script on this page: an outside script can read the loaded PDFs, and the owner's rule (12/20) is that the donation button must not run code on pages with confidential information. (GTM is still the one outside script on the hosted page.) `app.html` is unchanged.
+
+## Shared look (12/27/2026)
+At the owner's approval the page uses the home page (Tactile) theme via the shared toolkit.css / toolkit.js (theme/, added to index.html by make_index.py), with one "Are You Sure?" pop-up style. Screen only; print is unchanged.
