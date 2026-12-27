@@ -112,7 +112,9 @@ def build():
         '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'
         '<meta name="description" content="Open a bill or amendment PDF, edit it with underline and strike-through, '
         'and save a redlined PDF. It runs entirely in your browser; your PDFs are never uploaded.">'
-        + title + "<style>" + RESET + "</style></head><body>\n" + GTM_BODY + body.rstrip() + "\n</body></html>\n"
+        + title + "<style>" + RESET + "</style></head><body>\n" + GTM_BODY + body.rstrip() +
+        "\n<style>\n" + (ROOT / "theme/toolkit.css").read_text(encoding="utf-8") + "</style>\n<script>\n" +
+        (ROOT / "theme/toolkit.js").read_text(encoding="utf-8") + "</script>\n</body></html>\n"
     )
     return ascii_safe(page)
 
